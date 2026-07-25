@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto | Arcano Dorado</title>
+<meta name="description" content="Ponte en contacto con Arcano Dorado para dudas sobre tu consulta, pagos, o para que te avisemos de las novedades de la tienda.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="alternate" hreflang="es" href="https://arcanodorado.com/es/contacto.html">
+<link rel="alternate" hreflang="en" href="https://arcanodorado.com/en/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://arcanodorado.com/es/contacto.html">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-emblem" src="../assets/img/brand/arkan-emblem.png" alt="Arcano Dorado" width="120" height="120" loading="eager">
+      <span>
+        <span class="brand-name">ARCANO DORADO</span>
+        <span class="brand-tag">Donde la tradición se encuentra con la inteligencia artificial.</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#como-funciona">Cómo funciona</a>
+      <a href="lectura.html">Consultas</a>
+      <a href="quiromancia.html">Lectura de la Mano</a>
+      <a href="index.html#filosofia">Arkan</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="contacto.html" class="active">Contacto</a>
+      <a class="nav-cta" href="lectura.html">Iniciar mi consulta</a>
+    </nav>
+    <div class="lang-switch"><span class="lang-active">ES</span><a href="../en/contact.html">EN</a></div>
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+
+<section class="article-hero" style="padding-top:70px">
+  <div class="container">
+    <span class="eyebrow">Contacto</span>
+    <h1>Hablemos</h1>
+    <p class="subtitle">¿Dudas sobre tu consulta, un pago, o quieres que te avisemos cuando abramos la tienda? Escríbenos.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container" style="max-width:720px">
+    <form id="contact-form" class="panel" style="display:flex;flex-direction:column;gap:20px">
+      <div>
+        <label for="nombre" style="display:block;margin-bottom:8px;color:var(--ivory-dim);font-size:0.9rem">Nombre</label>
+        <input type="text" id="nombre" name="nombre" required
+          style="width:100%;padding:12px 14px;background:var(--black-soft);border:1px solid var(--line);color:var(--ivory);border-radius:4px;font-family:var(--font-body);font-size:1rem">
+      </div>
+      <div>
+        <label for="email" style="display:block;margin-bottom:8px;color:var(--ivory-dim);font-size:0.9rem">Correo electrónico</label>
+        <input type="email" id="email" name="email" required
+          style="width:100%;padding:12px 14px;background:var(--black-soft);border:1px solid var(--line);color:var(--ivory);border-radius:4px;font-family:var(--font-body);font-size:1rem">
+      </div>
+      <div>
+        <label for="asunto" style="display:block;margin-bottom:8px;color:var(--ivory-dim);font-size:0.9rem">Asunto</label>
+        <select id="asunto" name="asunto"
+          style="width:100%;padding:12px 14px;background:var(--black-soft);border:1px solid var(--line);color:var(--ivory);border-radius:4px;font-family:var(--font-body);font-size:1rem">
+          <option>Duda sobre una consulta</option>
+          <option>Duda sobre un pago o suscripción</option>
+          <option>Avísame cuando abra la tienda</option>
+          <option>Prensa / colaboraciones</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div>
+        <label for="mensaje" style="display:block;margin-bottom:8px;color:var(--ivory-dim);font-size:0.9rem">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="6" required
+          style="width:100%;padding:12px 14px;background:var(--black-soft);border:1px solid var(--line);color:var(--ivory);border-radius:4px;font-family:var(--font-body);font-size:1rem;resize:vertical"></textarea>
+      </div>
+      <button type="submit" class="btn solid block">Enviar mensaje</button>
+      <p id="form-note" class="small-note" style="text-align:center"></p>
+    </form>
+
+    <div class="notice-box" style="margin-top:34px">
+      <strong>Nota técnica:</strong> este formulario es una maqueta funcional en el frontend. Para que los mensajes lleguen de verdad a un correo o CRM, conéctalo a un servicio como Formspree, Resend o un backend propio en <code>/api/contact</code>. Mientras tanto, también puedes escribir directamente a <a href="mailto:hola@arcanodorado.com">hola@arcanodorado.com</a>.
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="brand-name" style="font-family:var(--font-deco);color:var(--gold-light)">ARCANO DORADO</span>
+        <p class="small-note" style="margin-top:14px;max-width:32ch">Tradición simbólica e inteligencia artificial al servicio de tu reflexión interior.</p>
+      </div>
+      <div>
+        <h5>Explorar</h5>
+        <ul>
+          <li><a href="arcanos.html">Arcanos Mayores</a></li>
+          <li><a href="arcanos.html#menores">Arcanos Menores</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Servicio</h5>
+        <ul>
+          <li><a href="lectura.html">Consulta con Arkan</a></li>
+          <li><a href="precios.html">Planes y precios</a></li>
+          <li><a href="tienda.html">Tienda</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="privacidad.html">Privacidad</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="condiciones-contratacion.html">Condiciones de contratación</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Arcano Dorado. Todos los derechos reservados.</span>
+      <span>Finalidad simbólica, reflexiva y de entretenimiento espiritual.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('form-note').textContent =
+      'Formulario de ejemplo: conéctalo a un backend (ver nota técnica abajo) para que los mensajes se envíen de verdad.';
+  });
+</script>
+</body>
+</html>

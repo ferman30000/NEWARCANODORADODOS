@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consult Arkan | Arcano Dorado</title>
+<meta name="description" content="Speak with Arkan, Arcano Dorado's symbolic guide, and receive a personalized, calm and reflective tarot reading.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="alternate" hreflang="es" href="https://arcanodorado.com/es/lectura.html">
+<link rel="alternate" hreflang="en" href="https://arcanodorado.com/en/reading.html">
+<link rel="alternate" hreflang="x-default" href="https://arcanodorado.com/es/lectura.html">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-emblem" src="../assets/img/brand/arkan-emblem.png" alt="Arcano Dorado" width="120" height="120" loading="eager">
+      <span>
+        <span class="brand-name">ARCANO DORADO</span>
+        <span class="brand-tag">Where tradition meets artificial intelligence.</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="reading.html" class="active">Consult</a>
+      <a href="palm-reading.html">Palm Reading</a>
+      <a href="index.html#philosophy">Arkan</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-cta" href="reading.html">Start my reading</a>
+    </nav>
+    <div class="lang-switch"><a href="../es/lectura.html">ES</a><span class="lang-active">EN</span></div>
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<section style="padding-top:56px;padding-bottom:40px">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Reading engine</span>
+      <h2>Your reading with Arkan</h2>
+      <p>Choose a spread, write your question, and let Arkan interpret the symbols. Remember: tarot doesn't dictate fate — it opens a reflection.</p>
+    </div>
+
+    <div class="reader-wrap">
+      <aside class="reader-side">
+        <div class="panel">
+          <h4>1. Choose your spread</h4>
+          <div class="spread-select" id="spread-select">
+            <div class="spread-option active" data-spread="unica" data-label="Single Card">
+              <span>Single Card <em class="tag-free">free</em></span><span>1</span>
+            </div>
+            <div class="spread-option locked" data-spread="inicio" data-label="Introductory Reading">
+              <span><span class="lock-icon">🔒</span> Introductory Reading</span><span>3</span>
+            </div>
+            <div class="spread-option locked" data-spread="clara" data-label="Clear Reading">
+              <span><span class="lock-icon">🔒</span> Clear Reading</span><span>5</span>
+            </div>
+            <div class="spread-option locked" data-spread="ruedaDestino" data-label="Wheel of Destiny">
+              <span><span class="lock-icon">🔒</span> Wheel of Destiny</span><span>7+1</span>
+            </div>
+            <div class="spread-option locked" data-spread="cruzCelta" data-label="Arkan's Celtic Cross">
+              <span><span class="lock-icon">🔒</span> Arkan's Celtic Cross</span><span>11</span>
+            </div>
+            <div class="spread-option locked coming-soon" data-spread="arbolVida" data-label="Arkan's Tree of Life">
+              <span>✦ Arkan's Tree of Life <em class="tag-soon">coming soon</em></span><span>17+1</span>
+            </div>
+          </div>
+          <p class="small-note">Spreads marked 🔒 unlock once purchased on the <a href="pricing.html">Pricing</a> page. The Single Card is free and you can try it right now. Arkan's Tree of Life is an advanced Kabbalistic reading arriving soon.</p>
+          <h4>2. Write your question</h4>
+          <p class="small-note">You can ask about a situation, a relationship, a decision, or simply request a general orientation.</p>
+          <div class="notice-box" style="margin-top:22px;font-size:0.88rem">
+            Symbolic and reflective purpose. Does not replace medical, psychological, legal or financial advice.
+          </div>
+        </div>
+      </aside>
+
+      <div class="chat-window">
+        <div class="chat-log" id="chat-log">
+          <div class="msg arkan">
+            <span class="who">Arkan</span>
+            Welcome. I am Arkan, your symbolic guide. Choose a spread on the left and tell me what situation you'd like to look at today. I won't give you a fixed truth — I'll help you see with more clarity.
+          </div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="chat-text" placeholder="Write your question for Arkan…" autocomplete="off">
+          <button id="chat-send">Ask</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Arcano Dorado. All rights reserved.</span>
+      <span class="legal-links">
+        <a href="legal-notice.html">Legal notice</a> ·
+        <a href="privacy.html">Privacy</a> ·
+        <a href="cookies.html">Cookies</a> ·
+        <a href="terms.html">Terms of service</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>window.SITE_LANG = 'en';</script>
+<script src="../js/main.js"></script>
+<script src="../js/tarot-data.js"></script>
+<script src="../js/lectura.js"></script>
+</body>
+</html>

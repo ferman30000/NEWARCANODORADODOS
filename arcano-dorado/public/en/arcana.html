@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Arcana | Arcano Dorado</title>
+<meta name="description" content="Explore the 22 Major Arcana and 56 Minor Arcana of Arcano Dorado: an original, illustrated tarot deck with clear meanings for your reading.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="alternate" hreflang="es" href="https://arcanodorado.com/es/arcanos.html">
+<link rel="alternate" hreflang="en" href="https://arcanodorado.com/en/arcana.html">
+<link rel="alternate" hreflang="x-default" href="https://arcanodorado.com/es/arcanos.html">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-emblem" src="../assets/img/brand/arkan-emblem.png" alt="Arcano Dorado" width="120" height="120" loading="eager">
+      <span>
+        <span class="brand-name">ARCANO DORADO</span>
+        <span class="brand-tag">Where tradition meets artificial intelligence.</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="reading.html">Consult</a>
+      <a href="palm-reading.html">Palm Reading</a>
+      <a href="index.html#philosophy">Arkan</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-cta" href="reading.html">Start my reading</a>
+    </nav>
+    <div class="lang-switch"><a href="../es/arcanos.html">ES</a><span class="lang-active">EN</span></div>
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<section class="article-hero" style="padding-top:70px">
+  <div class="container">
+    <span class="eyebrow">78 cards · an original deck</span>
+    <h1>The Arcana of Arcano Dorado</h1>
+    <p class="subtitle">An original illustrated deck: 22 Major Arcana and 56 Minor Arcana, each with its own symbolic key.</p>
+  </div>
+</section>
+
+<section id="majors">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The 22 Major Arcana</span>
+      <h2>The archetype's journey</h2>
+      <p>Each Major Arcana represents a universal stage of inner transformation, from The Fool to The World. Tap a card to see its symbolic key.</p>
+    </div>
+    <div class="mayores-grid mayores-grid-img" id="mayores-grid"></div>
+  </div>
+</section>
+
+<section id="minors" style="border-top:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The 56 Minor Arcana</span>
+      <h2>Cups, Wands, Pentacles and Swords</h2>
+      <p>Organized by number and court figure: Aces, Two through Ten, Pages, Knights, Queens and Kings. Each plate gathers the four cards of a given rank with their keyword.</p>
+    </div>
+
+    <div class="arcana-grid" id="menores-grid">
+      <!-- Filled by JS below -->
+    </div>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--line)">
+  <div class="container text-center">
+    <h3>Ready to let these cards speak to your moment?</h3>
+    <p class="small-note" style="margin-bottom:26px">Choose a spread and consult Arkan.</p>
+    <a class="btn solid" href="reading.html">Start my reading</a>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Arcano Dorado. All rights reserved.</span>
+      <span class="legal-links">
+        <a href="legal-notice.html">Legal notice</a> ·
+        <a href="privacy.html">Privacy</a> ·
+        <a href="cookies.html">Cookies</a> ·
+        <a href="terms.html">Terms of service</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  const MAYORES = [
+    { n:0,  file:"00_el-loco", nombre:"The Fool" },
+    { n:1,  file:"01_el-mago", nombre:"The Magician" },
+    { n:2,  file:"02_la-sacerdotisa", nombre:"The High Priestess" },
+    { n:3,  file:"03_la-emperatriz", nombre:"The Empress" },
+    { n:4,  file:"04_el-emperador", nombre:"The Emperor" },
+    { n:5,  file:"05_el-hierofante", nombre:"The Hierophant" },
+    { n:6,  file:"06_los-enamorados", nombre:"The Lovers" },
+    { n:7,  file:"07_el-carro", nombre:"The Chariot" },
+    { n:8,  file:"08_la-fuerza", nombre:"Strength" },
+    { n:9,  file:"09_el-ermitano", nombre:"The Hermit" },
+    { n:10, file:"10_la-rueda-de-la-fortuna", nombre:"Wheel of Fortune" },
+    { n:11, file:"11_la-justicia", nombre:"Justice" },
+    { n:12, file:"12_el-colgado", nombre:"The Hanged Man" },
+    { n:13, file:"13_la-muerte", nombre:"Death" },
+    { n:14, file:"14_la-templanza", nombre:"Temperance" },
+    { n:15, file:"15_el-diablo", nombre:"The Devil" },
+    { n:16, file:"16_la-torre", nombre:"The Tower" },
+    { n:17, file:"17_la-estrella", nombre:"The Star" },
+    { n:18, file:"18_la-luna", nombre:"The Moon" },
+    { n:19, file:"19_el-sol", nombre:"The Sun" },
+    { n:20, file:"20_el-juicio", nombre:"Judgement" },
+    { n:21, file:"21_el-mundo", nombre:"The World" }
+  ];
+  const grid = document.getElementById('mayores-grid');
+  MAYORES.forEach(m => {
+    const el = document.createElement('a');
+    el.href = `../assets/img/mayores_web/${m.file}.jpg`;
+    el.target = "_blank";
+    el.rel = "noopener";
+    el.className = 'mayor-card';
+    el.innerHTML = `
+      <img loading="lazy" src="../assets/img/mayores_web/${m.file}.jpg" alt="${m.n} — ${m.nombre}">
+      <div class="mayor-cap"><span class="mayor-num">${m.n}</span><span class="mayor-name">${m.nombre}</span></div>`;
+    grid.appendChild(el);
+  });
+
+  const MENORES = [
+    { file: "ASES", title: "The Aces" },
+    { file: "LOS_DOSES", title: "The Twos" },
+    { file: "LOS_TRESES", title: "The Threes" },
+    { file: "LOS_CUATROS", title: "The Fours" },
+    { file: "LOS_CINCOS", title: "The Fives" },
+    { file: "LOS_SEISES", title: "The Sixes" },
+    { file: "LOS_SIETES", title: "The Sevens" },
+    { file: "LOS_OCHOS", title: "The Eights" },
+    { file: "LOS_NUEVES", title: "The Nines" },
+    { file: "LOS_DIECES", title: "The Tens" },
+    { file: "LOS_PAJES", title: "The Pages" },
+    { file: "LOS_CABALLEROS", title: "The Knights" },
+    { file: "LAS_REINAS", title: "The Queens" },
+    { file: "LOS_REYES", title: "The Kings" }
+  ];
+  const mgrid = document.getElementById('menores-grid');
+  MENORES.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'arcana-tile';
+    el.innerHTML = `
+      <img loading="lazy" src="../assets/img/menores_web/${c.file}.jpg" alt="Minor Arcana - ${c.title}">
+      <div class="cap"><span>${c.title}</span><span class="n">${String(i+1).padStart(2,'0')} / 14</span></div>`;
+    mgrid.appendChild(el);
+  });
+</script>
+</body>
+</html>

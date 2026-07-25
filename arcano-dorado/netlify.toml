@@ -1,0 +1,45 @@
+# =========================================================
+# ARCANO DORADO — Configuración de Netlify
+# =========================================================
+# La web sigue siendo estática (se sirve tal cual, sin build step).
+# Solo se añade aquí lo necesario para la función beta de quiromancia.
+# =========================================================
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  # sharp es un módulo nativo (binarios compilados por plataforma):
+  # se marca como externo para que esbuild NO intente empaquetarlo
+  # dentro del bundle de la función y en su lugar Netlify lo instale
+  # como dependencia nativa normal desde package.json.
+  external_node_modules = ["sharp"]
+  # Asegura que el JSON de conocimiento y los prompts se incluyan en
+  # el paquete de la función aunque esbuild no los detecte por algún
+  # import dinámico futuro. Con require() estático ya deberían
+  # incluirse solos, pero esto es un cinturón de seguridad barato.
+  included_files = ["data/palmistry-knowledge-base.json"]
+
+# NOTA sobre el timeout de funciones síncronas: no hay bloque
+# [functions.palm-reading] con `timeout` aquí a propósito. Comprobado
+# directamente en la documentación oficial de Netlify (actualizada el
+# 6 de julio de 2026): el límite de ejecución síncrona es de 60
+# segundos y NO es configurable — mi primera búsqueda había dado con
+# una fuente desactualizada (10s/26s), y Alex tenía razón al señalarlo.
+# El AbortController interno de palm-reading.mjs usa 55s, dejando un
+# margen de 5s para poder devolver un error controlado antes de que
+# la plataforma corte la función en seco a los 60s.
+
+[[redirects]]
+  from = "/api/ping"
+  to = "/.netlify/functions/ping"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/palm-reading"
+  to = "/.netlify/functions/palm-reading"
+  status = 200
+  force = true

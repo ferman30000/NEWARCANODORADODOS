@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consulta con Arkan | Arcano Dorado</title>
+<meta name="description" content="Habla con Arkan, el guía simbólico de Arcano Dorado, y recibe una lectura de tarot personalizada, serena y reflexiva.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="alternate" hreflang="es" href="https://arcanodorado.com/es/lectura.html">
+<link rel="alternate" hreflang="en" href="https://arcanodorado.com/en/reading.html">
+<link rel="alternate" hreflang="x-default" href="https://arcanodorado.com/es/lectura.html">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-emblem" src="../assets/img/brand/arkan-emblem.png" alt="Arcano Dorado" width="120" height="120" loading="eager">
+      <span>
+        <span class="brand-name">ARCANO DORADO</span>
+        <span class="brand-tag">Donde la tradición se encuentra con la inteligencia artificial.</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#como-funciona">Cómo funciona</a>
+      <a href="lectura.html" class="active">Consultas</a>
+      <a href="quiromancia.html">Lectura de la Mano</a>
+      <a href="index.html#filosofia">Arkan</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="contacto.html">Contacto</a>
+      <a class="nav-cta" href="lectura.html">Iniciar mi consulta</a>
+    </nav>
+    <div class="lang-switch"><span class="lang-active">ES</span><a href="../en/reading.html">EN</a></div>
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+
+<section style="padding-top:56px;padding-bottom:40px">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Motor de lectura</span>
+      <h2>Tu consulta con Arkan</h2>
+      <p>Elige una tirada, escribe tu pregunta y deja que Arkan interprete los símbolos. Recuerda: el tarot no dicta el destino, abre una reflexión.</p>
+    </div>
+
+    <div class="reader-wrap">
+      <aside class="reader-side">
+        <div class="panel">
+          <h4>1. Elige tu tirada</h4>
+          <div class="spread-select" id="spread-select">
+            <div class="spread-option active" data-spread="unica" data-label="Carta única">
+              <span>Carta única <em class="tag-free">gratis</em></span><span>1</span>
+            </div>
+            <div class="spread-option locked" data-spread="inicio" data-label="Lectura de Inicio">
+              <span><span class="lock-icon">🔒</span> Lectura de Inicio</span><span>3</span>
+            </div>
+            <div class="spread-option locked" data-spread="clara" data-label="Lectura Clara">
+              <span><span class="lock-icon">🔒</span> Lectura Clara</span><span>5</span>
+            </div>
+            <div class="spread-option locked" data-spread="ruedaDestino" data-label="Rueda del Destino">
+              <span><span class="lock-icon">🔒</span> Rueda del Destino</span><span>7+1</span>
+            </div>
+            <div class="spread-option locked" data-spread="cruzCelta" data-label="Cruz Celta de Arkan">
+              <span><span class="lock-icon">🔒</span> Cruz Celta de Arkan</span><span>11</span>
+            </div>
+            <div class="spread-option locked coming-soon" data-spread="arbolVida" data-label="Árbol de la Vida de Arkan">
+              <span>✦ Árbol de la Vida de Arkan <em class="tag-soon">próximamente</em></span><span>17+1</span>
+            </div>
+          </div>
+          <p class="small-note">Las tiradas con 🔒 se desbloquean al adquirirlas en <a href="precios.html">Planes</a>. La Carta única es gratuita y puedes probarla ahora mismo. El Árbol de la Vida de Arkan es una lectura cabalística avanzada que llegará próximamente.</p>
+          <h4>2. Escribe tu pregunta</h4>
+          <p class="small-note">Puedes preguntar por una situación, una relación, una decisión o simplemente pedir una orientación general.</p>
+          <div class="notice-box" style="margin-top:22px;font-size:0.88rem">
+            Finalidad simbólica y reflexiva. No sustituye asesoramiento médico, psicológico, legal ni financiero.
+          </div>
+        </div>
+      </aside>
+
+      <div class="chat-window">
+        <div class="chat-log" id="chat-log">
+          <div class="msg arkan">
+            <span class="who">Arkan</span>
+            Bienvenido/a. Soy Arkan, tu guía simbólico. Elige una tirada a la izquierda y cuéntame qué situación quieres mirar hoy. No voy a decirte una verdad cerrada — voy a ayudarte a ver con más claridad.
+          </div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="chat-text" placeholder="Escribe tu pregunta para Arkan…" autocomplete="off">
+          <button id="chat-send">Preguntar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Arcano Dorado. Todos los derechos reservados.</span>
+      <span class="legal-links">
+        <a href="aviso-legal.html">Aviso legal</a> ·
+        <a href="privacidad.html">Privacidad</a> ·
+        <a href="cookies.html">Cookies</a> ·
+        <a href="condiciones-contratacion.html">Condiciones de contratación</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>window.SITE_LANG = 'es';</script>
+<script src="../js/main.js"></script>
+<script src="../js/tarot-data.js"></script>
+<script src="../js/lectura.js"></script>
+</body>
+</html>

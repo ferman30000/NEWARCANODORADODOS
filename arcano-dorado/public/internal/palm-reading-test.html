@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>[INTERNO] Prueba beta — Lectura de la mano</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; background: #111; color: #eee; }
+  h1 { font-size: 1.2rem; }
+  fieldset { border: 1px solid #444; border-radius: 8px; margin-bottom: 16px; padding: 12px 16px; }
+  label { display: block; margin: 8px 0 4px; font-size: 0.9rem; }
+  input, select, button { font-size: 0.95rem; padding: 6px 8px; }
+  button { cursor: pointer; background: #c9a227; border: none; border-radius: 6px; padding: 10px 18px; font-weight: bold; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  pre { background: #000; color: #9f9; padding: 12px; border-radius: 6px; overflow: auto; max-height: 320px; font-size: 0.78rem; }
+  .section { margin-top: 20px; border-top: 1px solid #333; padding-top: 12px; }
+  .warn { color: #f0d9a8; }
+  .err { color: #f3b8b8; }
+  .ok { color: #bfe6bf; }
+  .thumb { max-width: 140px; border-radius: 6px; margin-top: 6px; display: block; }
+  .row { display: flex; gap: 24px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<h1>⚠️ Página interna de prueba — /api/palm-reading (beta)</h1>
+<p class="warn">No enlazada desde la web pública. Comprime las imágenes en el navegador antes de enviarlas, muestra la respuesta completa sin adornos. Requiere el token de la beta.</p>
+
+<fieldset>
+  <legend>Configuración</legend>
+  <label>Token de la beta (x-palmistry-beta-token)</label>
+  <input type="password" id="token" style="width:100%">
+  <label>Idioma</label>
+  <select id="locale"><option value="es">es</option><option value="en">en</option></select>
+  <label>Mano dominante</label>
+  <select id="dominantHand"><option value="right">right</option><option value="left">left</option></select>
+  <label><input type="checkbox" id="consentAccepted"> consent.accepted</label>
+  <label><input type="checkbox" id="consentAge"> consent.ageConfirmed</label>
+  <label>Dimensión máxima de compresión (prueba A/B, punto 11 de la revisión)</label>
+  <select id="maxDim"><option value="1280">1280 px</option><option value="1568">1568 px</option></select>
+  <label>Calidad JPEG</label>
+  <select id="quality"><option value="0.90">0.90</option><option value="0.88">0.88</option></select>
+</fieldset>
+
+<fieldset>
+  <legend>Fotografías</legend>
+  <div class="row">
+    <div>
+      <label>Palma izquierda</label>
+      <input type="file" accept="image/*" id="fileLeft">
+      <img id="previewLeft" class="thumb">
+      <div id="sizeLeft"></div>
+    </div>
+    <div>
+      <label>Palma derecha</label>
+      <input type="file" accept="image/*" id="fileRight">
+      <img id="previewRight" class="thumb">
+      <div id="sizeRight"></div>
+    </div>
+  </div>
+</fieldset>
+
+<button id="btnSend">Comprimir y enviar</button>
+<span id="status"></span>
+
+<div class="section">
+  <h3>Diagnóstico de la petición (siempre visible, funcione o no)</h3>
+  <table style="width:100%;font-size:0.85rem;border-collapse:collapse">
+    <tr><td style="padding:4px 8px;color:var(--warn,#f0d9a8)">URL llamada</td><td id="diagUrl">—</td></tr>
+    <tr><td style="padding:4px 8px">Método</td><td id="diagMethod">—</td></tr>
+    <tr><td style="padding:4px 8px">Status HTTP</td><td id="diagStatus">—</td></tr>
+    <tr><td style="padding:4px 8px">Content-Type</td><td id="diagContentType">—</td></tr>
+    <tr><td style="padding:4px 8px">¿Es JSON?</td><td id="diagIsJson">—</td></tr>
+    <tr><td style="padding:4px 8px">Error de red</td><td id="diagNetworkError">—</td></tr>
+  </table>
+  <button id="btnCopyDiagnostic" style="margin-top:10px">Copiar diagnóstico completo</button>
+  <span id="copyStatus" style="margin-left:10px;font-size:0.85rem"></span>
+</div>
+
+<div class="section err" id="notJsonBanner" style="display:none;border:1px solid #f3b8b8;padding:10px;border-radius:6px;margin-bottom:14px">
+  <strong>La API no devolvió JSON.</strong> Mira la respuesta cruda justo debajo.
+</div>
+
+<div class="section">
+  <h3>Respuesta cruda (texto, siempre visible — sea o no JSON válido)</h3>
+  <pre id="raw-output">—</pre>
+</div>
+
+<div class="section">
+  <h3>Calidad y límites</h3>
+  <pre id="outQuality">—</pre>
+</div>
+<div class="section">
+  <h3>Rasgos aceptados (paso 1, ya filtrados por umbral y contradicciones)</h3>
+  <pre id="outAccepted">—</pre>
+</div>
+<div class="section">
+  <h3>Rasgos descartados por confianza insuficiente</h3>
+  <pre id="outDiscardedThreshold">—</pre>
+</div>
+<div class="section">
+  <h3>Rasgos descartados por contradicción</h3>
+  <pre id="outDiscardedContradiction">—</pre>
+</div>
+<div class="section">
+  <h3>JSON visual crudo (paso 1, tal cual lo devolvió Claude Vision)</h3>
+  <pre id="outRawStep1">—</pre>
+</div>
+<div class="section">
+  <h3>Lectura final (paso 2, con disclaimer fijado por servidor)</h3>
+  <pre id="outFinal">—</pre>
+</div>
+<div class="section">
+  <h3>Respuesta completa sin procesar</h3>
+  <pre id="outRaw">—</pre>
+</div>
+
+<script>
+function compressToBase64(file, maxDim, quality) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      let { width, height } = img;
+      if (width > height && width > maxDim) { height = Math.round(height * (maxDim / width)); width = maxDim; }
+      else if (height > maxDim) { width = Math.round(width * (maxDim / height)); height = maxDim; }
+      const canvas = document.createElement('canvas');
+      canvas.width = width; canvas.height = height;
+      canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+function showPreviewAndSize(file, imgEl, sizeEl) {
+  imgEl.src = URL.createObjectURL(file);
+  sizeEl.textContent = `Original: ${(file.size / 1024).toFixed(0)} KB`;
+}
+
+document.getElementById('fileLeft').addEventListener('change', e => {
+  if (e.target.files[0]) showPreviewAndSize(e.target.files[0], document.getElementById('previewLeft'), document.getElementById('sizeLeft'));
+});
+document.getElementById('fileRight').addEventListener('change', e => {
+  if (e.target.files[0]) showPreviewAndSize(e.target.files[0], document.getElementById('previewRight'), document.getElementById('sizeRight'));
+});
+
+document.getElementById('btnSend').addEventListener('click', async () => {
+  const statusEl = document.getElementById('status');
+  const btn = document.getElementById('btnSend');
+  const fileLeft = document.getElementById('fileLeft').files[0];
+  const fileRight = document.getElementById('fileRight').files[0];
+  if (!fileLeft || !fileRight) { statusEl.textContent = 'Faltan fotos.'; return; }
+
+  btn.disabled = true;
+  statusEl.textContent = 'Comprimiendo en el navegador…';
+  const maxDim = parseInt(document.getElementById('maxDim').value, 10);
+  const quality = parseFloat(document.getElementById('quality').value);
+
+  const [leftB64, rightB64] = await Promise.all([
+    compressToBase64(fileLeft, maxDim, quality),
+    compressToBase64(fileRight, maxDim, quality),
+  ]);
+
+  const payload = {
+    locale: document.getElementById('locale').value,
+    dominantHand: document.getElementById('dominantHand').value,
+    consent: {
+      accepted: document.getElementById('consentAccepted').checked,
+      ageConfirmed: document.getElementById('consentAge').checked,
+    },
+    images: { left: leftB64, right: rightB64 },
+  };
+
+  // Tamaño REAL del cuerpo que se va a enviar: el JSON completo tal
+  // cual viajará por HTTP (antes se estimaba solo el peso binario
+  // decodificado de las imágenes, que subestima el tamaño real del
+  // texto base64 + el resto del JSON).
+  const payloadText = JSON.stringify(payload);
+  const bodyBytes = new TextEncoder().encode(payloadText).byteLength;
+  statusEl.textContent = `Comprimido. Cuerpo real: ${(bodyBytes / 1024).toFixed(0)} KB. `;
+
+  if (bodyBytes > 4 * 1024 * 1024) {
+    statusEl.innerHTML = `<span class="err">Las fotografías siguen siendo demasiado grandes (${(bodyBytes / 1024 / 1024).toFixed(2)} MB). Usa 1280 px o una calidad menor.</span>`;
+    btn.disabled = false;
+    return;
+  }
+  statusEl.textContent += 'Enviando…';
+
+  // IMPORTANTE: nunca usar response.json() directamente aquí. Si la
+  // respuesta no es JSON válido (por ejemplo, una página de error de
+  // la propia plataforma Netlify, HTML, texto plano, o un cuerpo
+  // vacío), response.json() lanza una excepción y perdemos toda
+  // visibilidad de lo que realmente se recibió. En su lugar, siempre
+  // leemos el cuerpo como texto primero y solo después intentamos
+  // interpretarlo como JSON — así el diagnóstico crudo está SIEMPRE
+  // disponible, sea cual sea la respuesta.
+  const requestUrl = '/api/palm-reading';
+  let res, rawText, parsed = null, isJson = false, networkError = null;
+
+  // --- Saneado y validación del token ANTES de intentar fetch() ---
+  // Los headers HTTP solo admiten bytes ISO-8859-1 (0–255). Si el
+  // token se pegó desde algún sitio que introdujo un carácter fuera
+  // de ese rango (comillas tipográficas “ ”, guion largo —, un
+  // emoji, una tilde con codificación rara, un espacio de ancho
+  // distinto…), `fetch()` lanza un TypeError genérico y confuso
+  // ANTES de enviar nada — ni siquiera llega a tocar la red. Lo
+  // detectamos aquí explícitamente, con un mensaje que dice qué
+  // pasó, en vez de dejar que el navegador falle con un texto que no
+  // dice nada por sí solo.
+  const rawToken = document.getElementById('token').value;
+  const trimmedToken = rawToken.trim();
+  const NON_ISO_8859_1 = /[^\x00-\xFF]/;
+  if (NON_ISO_8859_1.test(trimmedToken)) {
+    const badChars = [...trimmedToken].filter(c => NON_ISO_8859_1.test(c));
+    statusEl.innerHTML = `<span class="err">El token contiene ${badChars.length} carácter(es) no válido(s) para una cabecera HTTP: "${badChars.join('')}". Esto suele pasar al copiar el token desde un sitio que sustituye comillas o guiones por versiones "bonitas" (tipográficas). Vuelve a generarlo con <code>openssl rand -hex 32</code> (que solo produce 0-9 y a-f) y pégalo de nuevo.</span>`;
+    document.getElementById('diagUrl').textContent = requestUrl;
+    document.getElementById('diagStatus').textContent = '(no enviado — token inválido detectado antes de fetch)';
+    document.getElementById('raw-output').textContent = `Token recibido (${trimmedToken.length} caracteres): ${JSON.stringify(trimmedToken)}\nCaracteres no válidos encontrados: ${JSON.stringify(badChars)}`;
+    btn.disabled = false;
+    return;
+  }
+  if (trimmedToken !== rawToken) {
+    // Espacios o saltos de línea al principio/final (muy común al
+    // copiar): los quitamos en vez de fallar, pero lo dejamos anotado.
+    document.getElementById('token').value = trimmedToken;
+  }
+
+  try {
+    res = await fetch(requestUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-palmistry-beta-token': trimmedToken,
+      },
+      body: payloadText,
+    });
+    rawText = await res.text();
+    try {
+      parsed = JSON.parse(rawText);
+      isJson = true;
+    } catch (parseErr) {
+      isJson = false;
+    }
+  } catch (err) {
+    // Esto solo ocurre si la petición ni siquiera llegó a completarse
+    // (red caída, CORS, DNS, etc.) — no si la respuesta fue rara.
+    networkError = err;
+    if (/non ISO-8859-1|ByteString/i.test(err.message)) {
+      // Defensa adicional: si por algún motivo distinto al token (por
+      // ejemplo, alguien añade otra cabecera en el futuro) aparece
+      // este mismo error, lo explicamos igual de claro en vez de
+      // dejar el mensaje críptico del navegador tal cual.
+      networkError = new Error(
+        `${err.message} — Alguna cabecera HTTP contiene un carácter fuera del rango permitido (ISO-8859-1). Revisa el campo del token: comillas tipográficas, guiones largos o emojis pegados por accidente son la causa más común.`
+      );
+    }
+  }
+
+  const diagnostic = {
+    timestamp: new Date().toISOString(),
+    requestUrl,
+    method: 'POST',
+    status: res ? res.status : null,
+    statusText: res ? res.statusText : null,
+    contentType: res ? res.headers.get('content-type') : null,
+    isJson,
+    networkError: networkError ? networkError.message : null,
+    parsed,
+    rawText: rawText ?? null,
+  };
+
+  // Estos campos se muestran SIEMPRE, tanto si todo fue bien como si
+  // la respuesta fue un error de plataforma no anticipado.
+  document.getElementById('diagUrl').textContent = requestUrl;
+  document.getElementById('diagMethod').textContent = 'POST';
+  document.getElementById('diagStatus').textContent = res ? `${res.status} ${res.statusText}` : '(sin respuesta — ver error de red abajo)';
+  document.getElementById('diagContentType').textContent = res ? (res.headers.get('content-type') || '(sin cabecera Content-Type)') : '—';
+  document.getElementById('diagIsJson').textContent = networkError ? 'N/A (error de red)' : (isJson ? 'Sí' : 'No');
+  document.getElementById('diagNetworkError').textContent = networkError ? networkError.message : '(ninguno)';
+  document.getElementById('raw-output').textContent = rawText ?? '(no se recibió cuerpo — ver error de red arriba)';
+
+  window.__lastDiagnostic = diagnostic; // para el botón "Copiar diagnóstico completo"
+
+  if (networkError) {
+    statusEl.innerHTML = `<span class="err">Fallo de red antes de recibir respuesta: ${networkError.message}</span>`;
+    btn.disabled = false;
+    return;
+  }
+
+  if (!isJson) {
+    // Justo lo que pidió Alex: nunca ocultar esto detrás de un mensaje
+    // genérico. Mostramos el aviso Y el cuerpo crudo completo, visible
+    // sin tener que abrir la consola del navegador.
+    document.getElementById('notJsonBanner').style.display = 'block';
+    statusEl.innerHTML = `<span class="err">La API no devolvió JSON. Respuesta cruda arriba (Content-Type: ${diagnostic.contentType || 'desconocido'}, status ${diagnostic.status}).</span>`;
+    btn.disabled = false;
+    return;
+  }
+  document.getElementById('notJsonBanner').style.display = 'none';
+
+  const data = parsed;
+  document.getElementById('outRaw').textContent = JSON.stringify(data, null, 2);
+  document.getElementById('outQuality').textContent = JSON.stringify({
+    status: res.status,
+    quality: data.quality || null,
+    leftQuality: data.meta?.leftQuality,
+    rightQuality: data.meta?.rightQuality,
+    needsRetake: data.meta?.needsRetake || false,
+  }, null, 2);
+  document.getElementById('outAccepted').textContent = JSON.stringify(data.meta?.acceptedFeatures || data.meta?.featuresUsed || {}, null, 2);
+  document.getElementById('outDiscardedThreshold').textContent = JSON.stringify(data.meta?.discardedByThreshold || [], null, 2);
+  document.getElementById('outDiscardedContradiction').textContent = JSON.stringify(data.meta?.discardedContradictions || [], null, 2);
+  document.getElementById('outRawStep1').textContent = JSON.stringify(data.meta?.rawStep1 || {}, null, 2);
+  document.getElementById('outFinal').textContent = JSON.stringify(data.result || {}, null, 2);
+
+  statusEl.innerHTML = res.ok ? '<span class="ok">Listo.</span>' : `<span class="err">Error ${res.status}</span>`;
+  btn.disabled = false;
+});
+
+document.getElementById('btnCopyDiagnostic').addEventListener('click', async () => {
+  if (!window.__lastDiagnostic) {
+    alert('Todavía no hay ningún diagnóstico. Envía una prueba primero.');
+    return;
+  }
+  const text = JSON.stringify(window.__lastDiagnostic, null, 2);
+  try {
+    await navigator.clipboard.writeText(text);
+    document.getElementById('copyStatus').textContent = 'Copiado al portapapeles.';
+  } catch (err) {
+    // Si el navegador bloquea el portapapeles (p.ej. sin HTTPS o sin
+    // permiso), al menos lo dejamos seleccionable en pantalla.
+    document.getElementById('copyStatus').textContent = 'No se pudo copiar automáticamente. Selecciona el texto de abajo manualmente.';
+    document.getElementById('raw-output').textContent = text;
+  }
+});
+</script>
+</body>
+</html>

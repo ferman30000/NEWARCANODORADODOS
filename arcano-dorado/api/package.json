@@ -1,0 +1,10 @@
+{
+  "name": "arcano-dorado-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Funciones backend de ejemplo para Arcano Dorado (motor de IA Arkan + pagos Stripe).",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "stripe": "^16.0.0"
+  }
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Arcanos | Arcano Dorado</title>
+<meta name="description" content="Explora los 22 Arcanos Mayores y los 56 Arcanos Menores de Arcano Dorado: un tarot propio, ilustrado, con significados claros para tu consulta.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="alternate" hreflang="es" href="https://arcanodorado.com/es/arcanos.html">
+<link rel="alternate" hreflang="en" href="https://arcanodorado.com/en/arcana.html">
+<link rel="alternate" hreflang="x-default" href="https://arcanodorado.com/es/arcanos.html">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-emblem" src="../assets/img/brand/arkan-emblem.png" alt="Arcano Dorado" width="120" height="120" loading="eager">
+      <span>
+        <span class="brand-name">ARCANO DORADO</span>
+        <span class="brand-tag">Donde la tradición se encuentra con la inteligencia artificial.</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#como-funciona">Cómo funciona</a>
+      <a href="lectura.html">Consultas</a>
+      <a href="quiromancia.html">Lectura de la Mano</a>
+      <a href="index.html#filosofia">Arkan</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="contacto.html">Contacto</a>
+      <a class="nav-cta" href="lectura.html">Iniciar mi consulta</a>
+    </nav>
+    <div class="lang-switch"><span class="lang-active">ES</span><a href="../en/arcana.html">EN</a></div>
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+
+<section class="article-hero" style="padding-top:70px">
+  <div class="container">
+    <span class="eyebrow">78 cartas · un tarot propio</span>
+    <h1>Los Arcanos de Arcano Dorado</h1>
+    <p class="subtitle">Un mazo ilustrado propio: 22 Arcanos Mayores y 56 Arcanos Menores, cada uno con su clave simbólica.</p>
+  </div>
+</section>
+
+<section id="mayores">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Los 22 Arcanos Mayores</span>
+      <h2>El viaje del arquetipo</h2>
+      <p>Cada Arcano Mayor representa una etapa universal de transformación interior, del Loco al Mundo. Pulsa sobre una carta para ver su clave simbólica.</p>
+    </div>
+    <div class="mayores-grid mayores-grid-img" id="mayores-grid"></div>
+  </div>
+</section>
+
+<section id="menores" style="border-top:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Los 56 Arcanos Menores</span>
+      <h2>Copas, Varas, Pentáculos y Espadas</h2>
+      <p>Organizados por número y por figura de la corte: Ases, del Dos al Diez, Pajes, Caballeros, Reinas y Reyes. Cada lámina reúne las cuatro cartas de un mismo rango con su palabra clave.</p>
+    </div>
+
+    <div class="arcana-grid" id="menores-grid">
+      <!-- Se rellenan por JS a partir de menores.json embebido abajo -->
+    </div>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--line)">
+  <div class="container text-center">
+    <h3>¿Listo para dejar que estas cartas hablen de tu momento?</h3>
+    <p class="small-note" style="margin-bottom:26px">Elige una tirada y consulta a Arkan.</p>
+    <a class="btn solid" href="lectura.html">Iniciar mi consulta</a>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Arcano Dorado. Todos los derechos reservados.</span>
+      <span class="legal-links">
+        <a href="aviso-legal.html">Aviso legal</a> ·
+        <a href="privacidad.html">Privacidad</a> ·
+        <a href="cookies.html">Cookies</a> ·
+        <a href="condiciones-contratacion.html">Condiciones de contratación</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  const MAYORES = [
+    { n:0,  file:"00_el-loco", nombre:"El Loco" },
+    { n:1,  file:"01_el-mago", nombre:"El Mago" },
+    { n:2,  file:"02_la-sacerdotisa", nombre:"La Sacerdotisa" },
+    { n:3,  file:"03_la-emperatriz", nombre:"La Emperatriz" },
+    { n:4,  file:"04_el-emperador", nombre:"El Emperador" },
+    { n:5,  file:"05_el-hierofante", nombre:"El Hierofante" },
+    { n:6,  file:"06_los-enamorados", nombre:"Los Enamorados" },
+    { n:7,  file:"07_el-carro", nombre:"El Carro" },
+    { n:8,  file:"08_la-fuerza", nombre:"La Fuerza" },
+    { n:9,  file:"09_el-ermitano", nombre:"El Ermitaño" },
+    { n:10, file:"10_la-rueda-de-la-fortuna", nombre:"La Rueda de la Fortuna" },
+    { n:11, file:"11_la-justicia", nombre:"La Justicia" },
+    { n:12, file:"12_el-colgado", nombre:"El Colgado" },
+    { n:13, file:"13_la-muerte", nombre:"La Muerte" },
+    { n:14, file:"14_la-templanza", nombre:"La Templanza" },
+    { n:15, file:"15_el-diablo", nombre:"El Diablo" },
+    { n:16, file:"16_la-torre", nombre:"La Torre" },
+    { n:17, file:"17_la-estrella", nombre:"La Estrella" },
+    { n:18, file:"18_la-luna", nombre:"La Luna" },
+    { n:19, file:"19_el-sol", nombre:"El Sol" },
+    { n:20, file:"20_el-juicio", nombre:"El Juicio" },
+    { n:21, file:"21_el-mundo", nombre:"El Mundo" }
+  ];
+  const grid = document.getElementById('mayores-grid');
+  MAYORES.forEach(m => {
+    const el = document.createElement('a');
+    el.href = `../assets/img/mayores_web/${m.file}.jpg`;
+    el.target = "_blank";
+    el.rel = "noopener";
+    el.className = 'mayor-card';
+    el.innerHTML = `
+      <img loading="lazy" src="../assets/img/mayores_web/${m.file}.jpg" alt="${m.n} — ${m.nombre}">
+      <div class="mayor-cap"><span class="mayor-num">${m.n}</span><span class="mayor-name">${m.nombre}</span></div>`;
+    grid.appendChild(el);
+  });
+
+  const MENORES = [
+    { file: "ASES", title: "Los Ases" },
+    { file: "LOS_DOSES", title: "Los Doses" },
+    { file: "LOS_TRESES", title: "Los Treses" },
+    { file: "LOS_CUATROS", title: "Los Cuatros" },
+    { file: "LOS_CINCOS", title: "Los Cincos" },
+    { file: "LOS_SEISES", title: "Los Seises" },
+    { file: "LOS_SIETES", title: "Los Sietes" },
+    { file: "LOS_OCHOS", title: "Los Ochos" },
+    { file: "LOS_NUEVES", title: "Los Nueves" },
+    { file: "LOS_DIECES", title: "Los Dieces" },
+    { file: "LOS_PAJES", title: "Los Pajes" },
+    { file: "LOS_CABALLEROS", title: "Los Caballeros" },
+    { file: "LAS_REINAS", title: "Las Reinas" },
+    { file: "LOS_REYES", title: "Los Reyes" }
+  ];
+  const mgrid = document.getElementById('menores-grid');
+  MENORES.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'arcana-tile';
+    el.innerHTML = `
+      <img loading="lazy" src="../assets/img/menores_web/${c.file}.jpg" alt="Arcanos Menores - ${c.title}">
+      <div class="cap"><span>${c.title}</span><span class="n">${String(i+1).padStart(2,'0')} / 14</span></div>`;
+    mgrid.appendChild(el);
+  });
+</script>
+</body>
+</html>

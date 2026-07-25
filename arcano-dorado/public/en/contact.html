@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Arcano Dorado</title>
+<meta name="description" content="Get in touch with Arcano Dorado for questions about your reading, payments, or to be notified about shop updates.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="alternate" hreflang="es" href="https://arcanodorado.com/es/contacto.html">
+<link rel="alternate" hreflang="en" href="https://arcanodorado.com/en/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://arcanodorado.com/es/contacto.html">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-emblem" src="../assets/img/brand/arkan-emblem.png" alt="Arcano Dorado" width="120" height="120" loading="eager">
+      <span>
+        <span class="brand-name">ARCANO DORADO</span>
+        <span class="brand-tag">Where tradition meets artificial intelligence.</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="reading.html">Consult</a>
+      <a href="palm-reading.html">Palm Reading</a>
+      <a href="index.html#philosophy">Arkan</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a class="nav-cta" href="reading.html">Start my reading</a>
+    </nav>
+    <div class="lang-switch"><a href="../es/contacto.html">ES</a><span class="lang-active">EN</span></div>
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<section class="article-hero" style="padding-top:70px">
+  <div class="container">
+    <span class="eyebrow">Contact</span>
+    <h1>Let's talk</h1>
+    <p class="subtitle">Questions about your reading, a payment, or want us to notify you when the shop opens? Write to us.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container" style="max-width:720px">
+    <form id="contact-form" class="panel" style="display:flex;flex-direction:column;gap:20px">
+      <div>
+        <label for="name" style="display:block;margin-bottom:8px;color:var(--ivory-dim);font-size:0.9rem">Name</label>
+        <input type="text" id="name" name="name" required
+          style="width:100%;padding:12px 14px;background:var(--black-soft);border:1px solid var(--line);color:var(--ivory);border-radius:4px;font-family:var(--font-body);font-size:1rem">
+      </div>
+      <div>
+        <label for="email" style="display:block;margin-bottom:8px;color:var(--ivory-dim);font-size:0.9rem">Email</label>
+        <input type="email" id="email" name="email" required
+          style="width:100%;padding:12px 14px;background:var(--black-soft);border:1px solid var(--line);color:var(--ivory);border-radius:4px;font-family:var(--font-body);font-size:1rem">
+      </div>
+      <div>
+        <label for="subject" style="display:block;margin-bottom:8px;color:var(--ivory-dim);font-size:0.9rem">Subject</label>
+        <select id="subject" name="subject"
+          style="width:100%;padding:12px 14px;background:var(--black-soft);border:1px solid var(--line);color:var(--ivory);border-radius:4px;font-family:var(--font-body);font-size:1rem">
+          <option>Question about a reading</option>
+          <option>Question about a payment or subscription</option>
+          <option>Notify me when the shop opens</option>
+          <option>Press / collaborations</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="message" style="display:block;margin-bottom:8px;color:var(--ivory-dim);font-size:0.9rem">Message</label>
+        <textarea id="message" name="message" rows="6" required
+          style="width:100%;padding:12px 14px;background:var(--black-soft);border:1px solid var(--line);color:var(--ivory);border-radius:4px;font-family:var(--font-body);font-size:1rem;resize:vertical"></textarea>
+      </div>
+      <button type="submit" class="btn solid block">Send message</button>
+      <p id="form-note" class="small-note" style="text-align:center"></p>
+    </form>
+
+    <div class="notice-box" style="margin-top:34px">
+      <strong>Technical note:</strong> this form is a functional frontend mockup. To actually deliver messages to an inbox or CRM, connect it to a service like Formspree, Resend, or your own backend at <code>/api/contact</code>. In the meantime, you can also email us directly at <a href="mailto:hello@arcanodorado.com">hello@arcanodorado.com</a>.
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="brand-name" style="font-family:var(--font-deco);color:var(--gold-light)">ARCANO DORADO</span>
+        <p class="small-note" style="margin-top:14px;max-width:32ch">Symbolic tradition and artificial intelligence in service of your inner reflection.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="arcana.html">Major Arcana</a></li>
+          <li><a href="arcana.html#minors">Minor Arcana</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Service</h5>
+        <ul>
+          <li><a href="reading.html">Consult Arkan</a></li>
+          <li><a href="pricing.html">Plans and pricing</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="legal-notice.html">Legal notice</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="terms.html">Terms of service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Arcano Dorado. All rights reserved.</span>
+      <span>Symbolic, reflective purpose for spiritual entertainment.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('form-note').textContent =
+      'Sample form: connect it to a backend (see technical note below) so messages are actually delivered.';
+  });
+</script>
+</body>
+</html>

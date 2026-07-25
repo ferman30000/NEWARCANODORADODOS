@@ -1,0 +1,113 @@
+/* =========================================================
+   ARCANO DORADO — Lectura de la Mano con IA
+   Estilos específicos del flujo de quiromancia.
+   Reutiliza las variables definidas en css/style.css
+   (--black, --gold, --ivory, --line, --font-deco, etc.)
+   ========================================================= */
+
+.palm-wrap{
+  display:grid;
+  grid-template-columns: 340px 1fr;
+  gap: 28px;
+  align-items:start;
+}
+@media (max-width: 900px){
+  .palm-wrap{ grid-template-columns: 1fr; }
+}
+
+.palm-steps{
+  list-style:none; margin:0 0 20px; padding:0;
+  display:flex; flex-direction:column; gap:8px;
+}
+.palm-steps li{
+  display:flex; align-items:center; gap:10px;
+  padding:8px 10px; border-radius:6px;
+  color: var(--ivory-dim); font-size:0.88rem;
+  border:1px solid transparent;
+}
+.palm-steps li .num{
+  width:22px; height:22px; border-radius:50%;
+  border:1px solid var(--line); color:var(--gold-light);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.75rem; flex:none;
+}
+.palm-steps li.done{ color: var(--ivory); }
+.palm-steps li.done .num{ background:var(--gold); color:var(--black); border-color:var(--gold); }
+.palm-steps li.current{ border-color: var(--line); background:rgba(201,162,39,0.06); color:var(--gold-light); }
+.palm-steps li.current .num{ border-color:var(--gold); color:var(--gold-light); }
+
+.palm-stage{
+  background: var(--black-soft);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding: 28px;
+  min-height: 380px;
+}
+
+.palm-consent-box{
+  border:1px solid var(--line); border-radius:8px; padding:16px;
+  background:rgba(255,255,255,0.02); margin: 14px 0;
+  display:flex; gap:12px; align-items:flex-start; font-size:0.9rem; color:var(--ivory-dim);
+}
+.palm-consent-box input[type="checkbox"]{ margin-top:3px; flex:none; }
+
+.hand-choice{ display:flex; gap:14px; flex-wrap:wrap; margin:16px 0 6px; }
+.hand-choice button{
+  flex:1; min-width:140px; padding:14px; border-radius:8px;
+  border:1px solid var(--line); background:transparent; color:var(--ivory);
+  cursor:pointer; font-size:0.95rem; transition: border-color .15s, color .15s;
+}
+.hand-choice button:hover{ border-color:var(--gold); color:var(--gold-light); }
+.hand-choice button.selected{ border-color:var(--gold); color:var(--gold-light); background:rgba(201,162,39,0.08); }
+
+.capture-zone{
+  border:1.5px dashed var(--line); border-radius:12px;
+  min-height: 260px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:14px; padding:24px; text-align:center; position:relative; overflow:hidden;
+}
+.capture-zone.has-image{ border-style:solid; }
+.capture-zone img.preview{
+  max-width:100%; max-height:320px; border-radius:8px; display:block;
+}
+.capture-zone .hand-silhouette{ width:88px; height:88px; opacity:0.5; }
+.capture-hint{ color: var(--ivory-dim); font-size:0.86rem; max-width:40ch; }
+.capture-actions{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+
+.quality-msg{
+  margin-top:12px; padding:10px 14px; border-radius:6px; font-size:0.86rem;
+}
+.quality-msg.ok{ background:rgba(120,190,120,0.12); border:1px solid rgba(120,190,120,0.4); color:#bfe6bf; }
+.quality-msg.warn{ background:rgba(220,170,80,0.12); border:1px solid rgba(220,170,80,0.4); color:#f0d9a8; }
+.quality-msg.error{ background:rgba(220,90,90,0.12); border:1px solid rgba(220,90,90,0.4); color:#f3b8b8; }
+
+.palm-review-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:18px 0; }
+@media (max-width:640px){ .palm-review-grid{ grid-template-columns:1fr; } }
+.palm-review-grid figure{ margin:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.palm-review-grid img{ width:100%; display:block; }
+.palm-review-grid figcaption{ padding:8px 12px; font-size:0.82rem; color:var(--ivory-dim); display:flex; justify-content:space-between; align-items:center; }
+
+.palm-analyzing{ text-align:center; padding:50px 20px; }
+.palm-analyzing .compass{ margin:0 auto 20px; animation: palmSpin 3.2s linear infinite; }
+@keyframes palmSpin{ from{ transform:rotate(0deg);} to{ transform:rotate(360deg);} }
+.palm-analyzing .step-line{ color:var(--ivory-dim); font-size:0.9rem; margin-top:8px; min-height:1.4em; }
+
+.palm-result{ display:flex; flex-direction:column; gap:20px; }
+.palm-result .opening{ font-size:1.05rem; color:var(--ivory); }
+.palm-result .theme-card{
+  border:1px solid var(--line); border-radius:8px; padding:16px 18px;
+  background:rgba(255,255,255,0.015);
+}
+.palm-result .theme-card h4{ color:var(--gold-light); margin:0 0 6px; font-size:1rem; }
+.palm-result .theme-card p{ margin:0; color:var(--ivory-dim); font-size:0.92rem; }
+.palm-result .limitations{ font-size:0.85rem; color:var(--ivory-dim); border-left:2px solid var(--line); padding-left:12px; }
+.palm-result .arkan-advice{
+  border:1px solid var(--gold-dim); border-radius:8px; padding:16px 18px;
+  background:rgba(201,162,39,0.06); font-style:italic; color:var(--ivory);
+}
+.palm-result .disclaimer{ font-size:0.78rem; color:var(--ivory-dim); opacity:0.8; }
+
+.sim-badge{
+  display:inline-block; font-size:0.72rem; letter-spacing:0.04em; text-transform:uppercase;
+  border:1px solid var(--gold-dim); color:var(--gold-light); border-radius:999px;
+  padding:3px 10px; margin-bottom:12px;
+}
